@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+# Supersharkz Charge Management System
+**By Nur Ahmad Ikmal Bin Azman**
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## How to Run the Project
 
-## Available Scripts
+1. Ensure Node.js is installed (https://nodejs.org)
+2. Open Command Prompt and navigate to this project folder
+3. Run:
 
-In the project directory, you can run:
+   npm install
+   npm start
 
-### `npm start`
+4. Open http://localhost:3000 in your browser
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Assumptions & Trade-offs
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Assumptions:
+- Admins understand basic financial terms (charge vs. paid amount)
+- All charges are in Malaysian Ringgit (RM)
+- Student IDs follow a consistent format (e.g., stu_101)
+- Users have basic computer literacy for data entry tasks
 
-### `npm test`
+Trade-offs:
+- Used in-memory state instead of localStorage for simplicity (data resets on page refresh) to focus on UI/UX functionality
+- Chose modal-based delete confirmation for higher safety over inline confirmation
+- Prioritized clarity over visual polish to ensure non-technical admins can use it confidently
+- Implemented row-click expansion for details instead of complex navigation to maintain single-page focus
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+What I Would Improve Next:
+- Persist data to localStorage so charges survive page reloads
+- Add search/filter functionality for large charge lists
+- Implement proper date picker UI for better mobile experience
+- Add bulk operations (select multiple charges for actions)
+- Create export functionality for reports
 
-### `npm run build`
+## UX Reflection: Preventing Admin Mistakes
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Mistake: Entering paid amount greater than charge amount (e.g., paying RM200 for a RM150 charge)  
+   Prevention: Real-time validation blocks submission and shows clear error message: "Paid amount cannot exceed charge amount". Input field for paid amount has maximum value constraint matching the charge amount.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Mistake: Accidentally deleting an important charge record  
+   Prevention: Delete requires two distinct steps - first clicking "Delete" button, then confirming in a modal that displays all charge details and includes a prominent warning: "This action cannot be undone".
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. Mistake: Forgetting to enter required Student ID field (which could cause data inconsistencies)  
+   Prevention: Form validation highlights missing required fields with specific error messages before allowing submission, and the Student ID field has a clear asterisk indicator for required status.
 
-### `npm run eject`
+## Deletion Handling
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+I designed deletion with multiple safety layers to prevent accidental removal:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Visual Separation: Delete button is styled differently from other action buttons (red outline vs. blue outline) to visually distinguish the destructive action
+2. Modal Confirmation: Clicking delete opens a modal dialog showing the full charge details (ID, student, amount) with a prominent warning message
+3. Two-Step Process: Requires explicit confirmation click after viewing details, with the destructive action button clearly labeled and positioned separately from cancel option
+4. Safety Overlay: Modal prevents interaction with other UI elements during confirmation, preventing misclicks
