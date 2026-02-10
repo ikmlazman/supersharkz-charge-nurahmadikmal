@@ -1,5 +1,6 @@
 # Supersharkz Charge Management System
 **By Nur Ahmad Ikmal Bin Azman**
+azmanikmal@gmail.com
 
 ## How to Run the Project
 
